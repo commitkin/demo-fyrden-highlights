@@ -1,0 +1,53 @@
+Pierre Highlights and Fyrden | historical replay
+Pierre 9cb6e068780ac24904d5328ce2843cdc770a6cf0 -> 5615e21b0a4f5287b665a93bc246c1c50910dbe2 (#1232, October 27, 2026)
+Demo base 633fa28f073a54384bc757e6849eaa38ae7aa7aa
+Demo head 5443f305a1b63a9ddac5846d8e7581b5f467e51c
+Proposed merge 5648d3db4ae1d4737320de7bd427a64929b968a3 (same tree as head)
+Fyrden c9f7f8dbf78a10fb211939efb97b55ee078527ae (November 29, 2026, later than Pierre)
+Demo consumer 555b29f1a39992a23ed28d8238aa33685042c464
+npm test | apps/web/test/highlight.test.ts | unchanged file and assertions
+node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f
+Both producer manifests declare 0.3.0. Built dist from the original inputs, then packed offline.
+The focused npm lock replaces the pnpm workspace. The only substituted dependency was @pierre/highlights.
+SHA-256 of the original test and packaged files follows in each attempt.
+
+Production Commitkin App 2043789 | runner 1.0.2
+https://github.com/commitkin/demo-pierre-highlights/pull/1/checks?check_run_id=151638552355
+A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.
+https://app.commitkin.com/runs/01a27482-0816-7b67-a205-0dbb3537227a
+Execution 01a27482-082e-7757-9a1d-c8a1b8fb71ae
+https://github.com/commitkin/demo-fyrden-highlights/actions/runs/49285383144/job/151638576250
+Selected verbatim workflow lines, with section headings added. Runner setup and package file listings omitted.
+
+Base
+2026-12-14T12:23:59.8679254Z COMMITKIN_PACKAGE {"artifact":"845f3d4f173f59b61f458e75a1a80bdf114010fff6b1d637d0e58af1d73b90a4","installed":"845f3d4f173f59b61f458e75a1a80bdf114010fff6b1d637d0e58af1d73b90a4","dependencies":"5ad4eda931f732b07e5916910630dbe15532502ac3b0c1d5ab3b3b6865caaea1"}
+2026-12-14T12:23:59.8680874Z COMMITKIN_TEST_START
+2026-12-14T12:23:59.9331059Z > node demo/identify.mjs && vitest run --root apps/web test/highlight.test.ts --run --reporter=json --outputFile=/tmp/commitkin-results-YYVZg4/report.json
+2026-12-14T12:23:59.9574476Z v26.14.0 linux x64 Vitest 5.0.3
+2026-12-14T12:23:59.9589532Z Highlights /work/node_modules/@pierre/highlights/dist/default.js 0.3.0
+2026-12-14T12:23:59.9590312Z /work/node_modules/@pierre/highlights/dist/languages.js 97f6b61599df40bbc75c7100a65c6608de57ec97ae54d5a97c6d86260d0ff5da 295 non-plain labels
+2026-12-14T12:23:59.9591120Z Wasm module 43b9d8ab64b7fbf3e7120f73dab506d7b34bd759c894636550919f4110c28bed
+2026-12-14T12:23:59.9591767Z Fyrden suite dbd330e979935bb49f3fd3d6e7c506ff8baabae72f899ce1e063b7f18dc31bdb
+2026-12-14T12:24:00.3270201Z COMMITKIN_RESULTS {"passed":5,"failures":[]}
+
+Proposed merge
+2026-12-14T12:24:02.2818917Z COMMITKIN_PACKAGE {"artifact":"3b530c4499faef9cfa29959a8492b6c97f8090e6b73928c49bfe98f5e5acc912","installed":"3b530c4499faef9cfa29959a8492b6c97f8090e6b73928c49bfe98f5e5acc912","dependencies":"5ad4eda931f732b07e5916910630dbe15532502ac3b0c1d5ab3b3b6865caaea1"}
+2026-12-14T12:24:02.2821066Z COMMITKIN_TEST_START
+2026-12-14T12:24:02.3505202Z > node demo/identify.mjs && vitest run --root apps/web test/highlight.test.ts --run --reporter=json --outputFile=/tmp/commitkin-results-G1mkZI/report.json
+2026-12-14T12:24:02.3771672Z v26.14.0 linux x64 Vitest 5.0.3
+2026-12-14T12:24:02.3777225Z Highlights /work/node_modules/@pierre/highlights/dist/default.js 0.3.0
+2026-12-14T12:24:02.3778411Z /work/node_modules/@pierre/highlights/dist/languages.js 101f43f21a13ccd5e07a17cd5fc08ab9e757c45a1420cf4d2f0155e5ae560b04 344 non-plain labels
+2026-12-14T12:24:02.3783554Z Wasm module b67149bc6dae5839ab14ce7218168e444e99b2e09d807e64b526124e6bfe1603
+2026-12-14T12:24:02.3784401Z Fyrden suite dbd330e979935bb49f3fd3d6e7c506ff8baabae72f899ce1e063b7f18dc31bdb
+2026-12-14T12:24:02.7514491Z COMMITKIN_RESULTS {"passed":4,"failures":["/work/apps/web/test/highlight.test.ts the fence labels highlighted are every language the highlighter knows, plain text aside, and only those AssertionError: expected [ 'ada', 'adb', 'adoc', 'ads', …(291) ] to deeply equal [ Array(344) ]\n    at /work/apps/web/test/highlight.test.ts:41:45\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3882:64"]}
+
+Fresh retry
+2026-12-14T12:24:04.1272033Z COMMITKIN_PACKAGE {"artifact":"3b530c4499faef9cfa29959a8492b6c97f8090e6b73928c49bfe98f5e5acc912","installed":"3b530c4499faef9cfa29959a8492b6c97f8090e6b73928c49bfe98f5e5acc912","dependencies":"5ad4eda931f732b07e5916910630dbe15532502ac3b0c1d5ab3b3b6865caaea1"}
+2026-12-14T12:24:04.1273398Z COMMITKIN_TEST_START
+2026-12-14T12:24:04.1914570Z > node demo/identify.mjs && vitest run --root apps/web test/highlight.test.ts --run --reporter=json --outputFile=/tmp/commitkin-results-CKGgRm/report.json
+2026-12-14T12:24:04.2165948Z v26.14.0 linux x64 Vitest 5.0.3
+2026-12-14T12:24:04.2167307Z Highlights /work/node_modules/@pierre/highlights/dist/default.js 0.3.0
+2026-12-14T12:24:04.2172098Z /work/node_modules/@pierre/highlights/dist/languages.js 101f43f21a13ccd5e07a17cd5fc08ab9e757c45a1420cf4d2f0155e5ae560b04 344 non-plain labels
+2026-12-14T12:24:04.2177033Z Wasm module b67149bc6dae5839ab14ce7218168e444e99b2e09d807e64b526124e6bfe1603
+2026-12-14T12:24:04.2178061Z Fyrden suite dbd330e979935bb49f3fd3d6e7c506ff8baabae72f899ce1e063b7f18dc31bdb
+2026-12-14T12:24:04.5920721Z COMMITKIN_RESULTS {"passed":4,"failures":["/work/apps/web/test/highlight.test.ts the fence labels highlighted are every language the highlighter knows, plain text aside, and only those AssertionError: expected [ 'ada', 'adb', 'adoc', 'ads', …(291) ] to deeply equal [ Array(344) ]\n    at /work/apps/web/test/highlight.test.ts:41:45\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3259:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3882:64"]}

@@ -1,0 +1,35 @@
+Pierre Highlights and Fyrden | historical replay
+Pierre 9cb6e068780ac24904d5328ce2843cdc770a6cf0 -> 5615e21b0a4f5287b665a93bc246c1c50910dbe2 (#1232, October 27, 2026)
+Demo base 633fa28f073a54384bc757e6849eaa38ae7aa7aa
+Demo head 5443f305a1b63a9ddac5846d8e7581b5f467e51c
+Proposed merge 5648d3db4ae1d4737320de7bd427a64929b968a3 (same tree as head)
+Fyrden c9f7f8dbf78a10fb211939efb97b55ee078527ae (November 29, 2026, later than Pierre)
+Demo consumer 555b29f1a39992a23ed28d8238aa33685042c464
+npm test | apps/web/test/highlight.test.ts | unchanged file and assertions
+node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f
+Both producer manifests declare 0.3.0. Built dist from the original inputs, then packed offline.
+The focused npm lock replaces the pnpm workspace. The only substituted dependency was @pierre/highlights.
+SHA-256 of the original test and packaged files follows in each attempt.
+
+Separate local control, Linux amd64 Docker, network disabled during packing and tests.
+git revert 5443f305a1b63a9ddac5846d8e7581b5f467e51c
+Control https://github.com/commitkin/demo-pierre-highlights/commit/64772872fdc875edd47eef558a730e74197002c0
+git diff --exit-code main revert-control returned 0.
+Both trees are 7f73fbe0b9971992be6d9b6ebd14871633ced68a.
+Repacked and reinstalled from scratch with Commitkin runner/assets/suite.mjs at f20a15b.
+The tarball and dependency checksums match the production base.
+
+added 36 packages in 1s
+COMMITKIN_PACKAGE {"artifact":"845f3d4f173f59b61f458e75a1a80bdf114010fff6b1d637d0e58af1d73b90a4","installed":"845f3d4f173f59b61f458e75a1a80bdf114010fff6b1d637d0e58af1d73b90a4","dependencies":"5ad4eda931f732b07e5916910630dbe15532502ac3b0c1d5ab3b3b6865caaea1"}
+COMMITKIN_TEST_START
+
+> test
+> node demo/identify.mjs && vitest run --root apps/web test/highlight.test.ts --run --reporter=json --outputFile=/tmp/commitkin-results-g4aUlq/report.json
+
+v26.14.0 linux x64 Vitest 5.0.3
+Highlights /work/node_modules/@pierre/highlights/dist/default.js 0.3.0
+/work/node_modules/@pierre/highlights/dist/languages.js 97f6b61599df40bbc75c7100a65c6608de57ec97ae54d5a97c6d86260d0ff5da 295 non-plain labels
+Wasm module 43b9d8ab64b7fbf3e7120f73dab506d7b34bd759c894636550919f4110c28bed
+Fyrden suite dbd330e979935bb49f3fd3d6e7c506ff8baabae72f899ce1e063b7f18dc31bdb
+JSON report written to /tmp/commitkin-results-g4aUlq/report.json
+COMMITKIN_RESULTS {"passed":5,"failures":[]}
