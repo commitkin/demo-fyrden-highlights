@@ -1,0 +1,8 @@
+{
+  "name": "demo-fyrden-highlights",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node demo/identify.mjs && vitest run --root apps/web test/highlight.test.ts" },
+  "dependencies": { "@pierre/highlights": "0.3.0" },
+  "devDependencies": { "vite": "8.3.4", "vitest": "5.0.3" }
+}
